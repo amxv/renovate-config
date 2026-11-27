@@ -1,0 +1,26 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "amxv shared Renovate defaults: one weekly grouped PR, majors wait for approval on the Dependency Dashboard.",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "timezone": "Asia/Kolkata",
+  "schedule": ["* * * * 1"],
+  "packageRules": [
+    {
+      "description": "Group every minor, patch, pin and digest update into one weekly PR.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-minor-patch"
+    },
+    {
+      "description": "Major upgrades only open a PR after approval on the Dependency Dashboard issue, then on the next run.",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true,
+      "schedule": ["at any time"]
+    },
+    {
+      "description": "zuedocs is rolled out by the zuedocs fleet workflow.",
+      "matchPackageNames": ["zuedocs"],
+      "enabled": false
+    }
+  ]
+}
